@@ -1,0 +1,206 @@
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+/* Custom CSS variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --amber-start: #b18554;
+  --amber-end: #8b6642;
+  --violet-start: #5452b1;
+  --violet-end: #42408b;
+  --red-start: #b15454;
+  --red-end: #8b4242;
+  --rose-start: #b15454;
+  --rose-end: #8b4242;
+  --yellow-start: #b1b154;
+  --yellow-end: #8b8b42;
+  --blue-start: #5452b1;
+  --blue-end: #42408b;
+  --green-start: #54b154;
+  --green-end: #428b42;
+  --sky-start: #54b1b1;
+  --sky-end: #428b8b;
+  --gray-start: #b1b1b1;
+  --gray-end: #8b8b8b;
+  --purple-start: #b154b1;
+  --purple-end: #8b428b;
+  --pink-start: #b154b1;
+  --pink-end: #8b428b;
+  --brown-start: #b15454;
+  --brown-end: #8b4242;
+  --orange-start: #b17a54;
+  --orange-end: #8b5a42;
+  --teal-start: #54b1b1;
+  --teal-end: #428b8b;
+  --indigo-start: #5452b1;
+  --indigo-end: #42408b;
+  --lime-start: #b1b154;
+  --lime-end: #8b8b42;
+  --cyan-start: #54b1b1;
+  --cyan-end: #428b8b;
+  --radius-lg: 0.5rem;
+  --radius-md: 0.25rem;
+  --radius-sm: 0.125rem;
+  --shadow-lg: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 0 2.5px 0 rgba(0, 0, 0, 0.1);
+  --card-shadow-blue: 0 0 20px 5px rgba(59, 130, 246, 0.3);
+  --card-shadow-green: 0 0 20px 5px rgba(34, 197, 94, 0.3);
+  --card-shadow-yellow: 0 0 20px 5px rgba(234, 179, 8, 0.3);
+  --card-shadow-red: 0 0 20px 5px rgba(239, 68, 68, 0.3);
+  --card-shadow-purple: 0 0 20px 5px rgba(168, 85, 247, 0.3);
+  --card-shadow-pink: 0 0 20px 5px rgba(219, 39, 119, 0.3);
+  --card-shadow-brown: 0 0 20px 5px rgba(165, 104, 39, 0.3);
+  --card-shadow-orange: 0 0 20px 5px rgba(249, 115, 22, 0.3);
+  --card-shadow-teal: 0 0 20px 5px rgba(29, 133, 163, 0.3);
+  --card-shadow-indigo: 0 0 20px 5px rgba(99, 102, 241, 0.3);
+  --card-shadow-lime: 0 0 20px 5px rgba(163, 230, 53, 0.3);
+  --card-shadow-cyan: 0 0 20px 5px rgba(29, 133, 163, 0.3);
+  --card-shadow-gray: 0 0 20px 5px rgba(107, 114, 128, 0.3);
+  --card-shadow-white: 0 0 20px 5px rgba(255, 255, 255, 0.3);
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  --bg-glass-hover: rgba(255, 255, 255, 0.1);
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  --background: #101828;
+  --foreground: #ededed;
+}
+
+/* Apply the theme to Tailwind */
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --variant-disabled-hover: hover;
+  --animate-fade-in-scale: fade-in-scale 0.8s ease-in-out;
+  --animate-spinner: spinner 0.3s ease-in-out 3;
+  --color-amber-start: var(--amber-start);
+  --color-amber-end: var(--amber-end);
+  --color-violet-start: var(--violet-start);
+  --color-violet-end: var(--violet-end);
+  --color-red-start: var(--red-start);
+  --color-red-end: var(--red-end);
+  --color-rose-start: var(--rose-start);
+  --color-rose-end: var(--rose-end);
+  --color-yellow-start: var(--yellow-start);
+  --color-yellow-end: var(--yellow-end);
+  --color-blue-start: var(--blue-start);
+  --color-blue-end: var(--blue-end);
+  --color-green-start: var(--green-start);
+  --color-green-end: var(--green-end);
+  --color-sky-start: var(--sky-start);
+  --color-sky-end: var(--sky-end);
+  --color-gray-start: var(--gray-start);
+  --color-gray-end: var(--gray-end);
+  --color-purple-start: var(--purple-start);
+  --color-purple-end: var(--purple-end);
+  --color-pink-start: var(--pink-start);
+  --color-pink-end: var(--pink-end);
+  --color-brown-start: var(--brown-start);
+  --color-brown-end: var(--brown-end);
+  --color-orange-start: var(--orange-start);
+  --color-orange-end: var(--orange-end);
+  --color-teal-start: var(--teal-start);
+  --color-teal-end: var(--teal-end);
+  --color-indigo-start: var(--indigo-start);
+  --color-indigo-end: var(--indigo-end);
+  --color-lime-start: var(--lime-start);
+  --color-lime-end: var(--lime-end);
+  --color-cyan-start: var(--cyan-start);
+  --color-cyan-end: var(--cyan-end);
+  --shadow-card-blue: var(--card-shadow-blue);
+  --shadow-card-red: var(--card-shadow-red);
+  --shadow-card-green: var(--card-shadow-green);
+  --shadow-card-yellow: var(--card-shadow-yellow);
+  --shadow-card-purple: var(--card-shadow-purple);
+  --shadow-card-pink: var(--card-shadow-pink);
+  --shadow-card-brown: var(--card-shadow-brown);
+  --shadow-card-orange: var(--card-shadow-orange);
+  --shadow-card-teal: var(--card-shadow-teal);
+  --shadow-card-indigo: var(--card-shadow-indigo);
+  --shadow-card-lime: var(--card-shadow-lime);
+  --shadow-card-cyan: var(--card-shadow-cyan);
+  --shadow-card-gray: var(--card-shadow-gray);
+  --shadow-card-white: var(--card-shadow-white);
+  
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spinner {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+@layer components {
+  .card-lg {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 1rem;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .card-md {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 0.5rem;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .card-sm {
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 0.25rem;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .card-glass {
+    background-color: rgba(255, 255, 255, 0.05);  
+    border: 1px solid rgba(255, 255, 255, 0.1);   
+    border-radius: 0.5rem;                        
+       
+  }
+
+  .hover\:card-glass-hover:hover {
+    background: var(--bg-glass-hover);
+  }
+
+  .button-glass {
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-glass);
+    box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.1);
+  }
+
+  .hover\:button-glass-hover:hover {
+    background: var(--bg-glass-hover);
+  }
+
+}
